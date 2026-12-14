@@ -1,0 +1,909 @@
+---
+title: "Cancer de piel"
+author: "Juan Irassar"
+format: html
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+### Pre-analisis de la base de datos
+
+```{r}
+#| label: Lectura bases y funciones
+
+### Paquetes -----
+
+library(dplyr)
+library(stringr)
+library(forcats)
+library(ggplot2)
+library(tidytext)
+library(cowplot)
+library(reactable)
+library(reactablefmtr)
+
+### Leer base ----
+
+#base_GP_1_vieja <- read.csv2("C:/Users/user/Desktop/Juan/1. Proyectos investigacion/Trabajo Cancer de Piel/Base completa 2018 2022.csv")
+
+base_GP_1 <- readxl::read_xlsx("Base_18_23.xlsx")
+
+### Funcion para clasificar codigos cie10 en sitios ----
+
+clasificar_cancer_sitio <- function(data, var, nueva_var = NULL) {
+  
+  if (is.null(nueva_var)) {
+    nueva_var <- paste0(rlang::as_name(rlang::ensym(var)), "_SITIO")
+  }
+  
+  data %>% 
+    dplyr::mutate(
+      .cie_tmp = stringr::str_sub({{ var }}, 1, 3),
+      "{nueva_var}" := dplyr::case_when(
+        .cie_tmp == "C00" ~ "Labio",
+        .cie_tmp == "C01" ~ "Lengua",
+        .cie_tmp == "C02" ~ "Lengua",
+        .cie_tmp == "C03" ~ "Boca",
+        .cie_tmp == "C04" ~ "Boca",
+        .cie_tmp == "C05" ~ "Boca",
+        .cie_tmp == "C06" ~ "Boca",
+        .cie_tmp == "C07" ~ "Glándulas salivales",
+        .cie_tmp == "C08" ~ "Glándulas salivales",
+        .cie_tmp == "C09" ~ "Amígdala",
+        .cie_tmp == "C10" ~ "Otros órganos orofaríngeos",
+        .cie_tmp == "C11" ~ "Nasofaringe",
+        .cie_tmp == "C12" ~ "Hipofaringe",
+        .cie_tmp == "C13" ~ "Hipofaringe",
+        .cie_tmp == "C14" ~ "Faringe no especificada",
+        .cie_tmp == "C15" ~ "Esófago",
+        .cie_tmp == "C16" ~ "Estómago",
+        .cie_tmp == "C17" ~ "Intestino delgado",
+        .cie_tmp == "C18" ~ "Colon",
+        .cie_tmp == "C19" ~ "Recto",
+        .cie_tmp == "C20" ~ "Recto",
+        .cie_tmp == "C21" ~ "Ano",
+        .cie_tmp == "C22" ~ "Hígado",
+        .cie_tmp == "C23" ~ "Vesícula biliar, etc.",
+        .cie_tmp == "C24" ~ "Vesícula biliar, etc.",
+        .cie_tmp == "C25" ~ "Páncreas",
+        .cie_tmp == "C30" ~ "Nariz, senos paranasales, etc.",
+        .cie_tmp == "C31" ~ "Nariz, senos paranasales, etc.",
+        .cie_tmp == "C32" ~ "Laringe",
+        .cie_tmp == "C33" ~ "Tráquea, bronquios y pulmón",
+        .cie_tmp == "C34" ~ "Tráquea, bronquios y pulmón",
+        .cie_tmp == "C37" ~ "Otros órganos torácicos",
+        .cie_tmp == "C38" ~ "Otros órganos torácicos",
+        .cie_tmp == "C40" ~ "Hueso",
+        .cie_tmp == "C41" ~ "Hueso",
+        .cie_tmp == "C43" ~ "Melanoma cutáneo",
+        .cie_tmp == "C44" ~ "Otros de piel",
+        .cie_tmp == "C45" ~ "Mesotelioma",
+        .cie_tmp == "C46" ~ "Sarcoma de Kaposi",
+        .cie_tmp == "C47" ~ "Tejido conectivo y blando",
+        .cie_tmp == "C49" ~ "Tejido conectivo y blando",
+        .cie_tmp == "C50" ~ "Mama",
+        .cie_tmp == "C51" ~ "Vulva",
+        .cie_tmp == "C52" ~ "Vagina",
+        .cie_tmp == "C53" ~ "Cérvix uterino",
+        .cie_tmp == "C54" ~ "Cuerpo uterino",
+        .cie_tmp == "C55" ~ "Útero no especificado",
+        .cie_tmp == "C56" ~ "Ovario",
+        .cie_tmp == "C57" ~ "Otros órganos genitales femeninos",
+        .cie_tmp == "C58" ~ "Placenta",
+        .cie_tmp == "C60" ~ "Pene",
+        .cie_tmp == "C61" ~ "Próstata",
+        .cie_tmp == "C62" ~ "Testículo",
+        .cie_tmp == "C63" ~ "Otros órganos genitales masculinos",
+        .cie_tmp == "C64" ~ "Riñón",
+        .cie_tmp == "C65" ~ "Pelvis renal",
+        .cie_tmp == "C66" ~ "Uréter",
+        .cie_tmp == "C67" ~ "Vejiga",
+        .cie_tmp == "C68" ~ "Otros órganos urinarios",
+        .cie_tmp == "C69" ~ "Ojo",
+        .cie_tmp == "C70" ~ "Cerebro, sistema nervioso",
+        .cie_tmp == "C71" ~ "Cerebro, sistema nervioso",
+        .cie_tmp == "C72" ~ "Cerebro, sistema nervioso",
+        .cie_tmp == "C73" ~ "Tiroides",
+        .cie_tmp == "C74" ~ "Glándula suprarrenal",
+        .cie_tmp == "C75" ~ "Otros órganos endocrinos",
+        .cie_tmp == "C76" ~ "Sitios no especificados/mal definidos",
+        .cie_tmp == "C80" ~ "Sitios no especificados/mal definidos",
+        .cie_tmp == "C81" ~ "Enfermedad de Hodgkin",
+        .cie_tmp == "C82" ~ "Linfoma no Hodgkin",
+        .cie_tmp == "C83" ~ "Linfoma no Hodgkin",
+        .cie_tmp == "C84" ~ "Linfoma no Hodgkin",
+        .cie_tmp == "C85" ~ "Linfoma no Hodgkin",
+        .cie_tmp == "C96" ~ "Linfoma no Hodgkin",
+        .cie_tmp == "C88" ~ "Enfermedades inmunoproliferativas",
+        .cie_tmp == "C90" ~ "Mieloma múltiple",
+        .cie_tmp == "C91" ~ "Leucemia linfoide",
+        .cie_tmp == "C92" ~ "Leucemia mieloide",
+        .cie_tmp == "C93" ~ "Leucemia mieloide",
+        .cie_tmp == "C94" ~ "Leucemia mieloide",
+        .cie_tmp == "C95" ~ "Leucemia no especificada",
+        .cie_tmp == "D45" ~ "Trastornos mieloproliferativos",
+        .cie_tmp == "D46" ~ "Síndromes mielodisplásicos",
+        .cie_tmp == "D47" ~ "Trastornos mieloproliferativos",
+        {{ var }} == "D090" ~ "Vejiga",
+        TRUE ~ NA_character_
+      )
+    ) %>% 
+    dplyr::select(-.cie_tmp)
+}
+
+
+### Paleta colores ------
+
+paleta_colores <- c("Cerebro, sistema nervioso" = "#490092",
+                    "Cérvix uterino" = "#009988",
+                    "Cuello uterino" = "#009988",
+                    "Colon" = "#1b2cbf", 
+                    "Colorrectal" = "#1b2cbf", 
+                    "Cuerpo uterino"  = "#1aff1a",
+                    "Esófago" = "#997700", 
+                    "Estómago" = "#4B4B8f",
+                    "Labio, cavidad oral, \n glándulas salivales y faringe" = "#77AADD",
+                    "Labio, cavidad oral, glándulas salivales y faringe" = "#77AADD",
+                    "Linfoma no Hodgkin" = "#dc3220",
+                    "Mama" = "#E73F74",
+                    "Mieloma múltiple" = "#008080",
+                    "Melanoma cutáneo" = "#225522",
+                    "Ovario" = "#8C564B", 
+                    "Páncreas" = "#e66100",
+                    "Próstata" = "#0c7bcd",
+                    "Recto" = "#F1CE63",
+                    "Riñón" = "#ffc20a",
+                    "Sistema hematopoyético \n y reticuloendotelial" = "#D1CE63",
+                    "Sist. hematop. y reticu." = "#D1CE63",
+                    "Testículo" = "#02c46a", 
+                    "Tiroides" = "#882255",
+                    "Tráquea, bronquios y pulmón" = "grey65", 
+                    "Bronquios y Pulmón" = "grey65", 
+                    "Vejiga" = "#AAAA00")
+
+
+### Recodificar sitio de primario ------
+
+base_GP_1 <- base_GP_1 %>% 
+  mutate(SITIO_DE_PRIMARIO = case_when(
+    SITIO_DE_PRIMARIO == "Encéfalo, ojo y otras partes del sistema nervioso central" ~ "Encéfalo, ojo y otras SNC",
+    SITIO_DE_PRIMARIO == "Vejiga y otros órganos con tejido transicional" ~ "Vejiga",
+    SITIO_DE_PRIMARIO == "Sistemas hematopoyético y reticuloendotelial" ~ "Sist. hematop. y reticu.",
+    .default = SITIO_DE_PRIMARIO
+  ))
+
+
+d <- base_GP_1 %>% count(SITIO_DE_PRIMARIO)
+
+```
+
+```{r}
+#|label: pre-procesamiento de la base de datos
+
+# 0. Procesamiento base ----
+
+n_inicial <- nrow(base_GP_1)
+
+## 0.0 Filtrar la base en canceres como en informe ----
+
+cuenta <- base_GP_1 %>% 
+  mutate(CIE.10.codigo = stringr::str_sub(CIE.10,1,3),
+         CIE.10.letra = stringr::str_sub(CIE.10,1,1),
+         filtro = case_when(
+           CIE.10.letra == "C" ~ "filtro",
+           is.na(CIE.10.letra) ~ "filtro",
+           CIE.10.codigo %in% c("D45","D46","D47") ~ "filtro",
+           CIE.10 == "D090" ~ "filtro",
+           .default = "no filtro")) %>% 
+  filter(filtro == "no filtro") %>% 
+  count(CIE.10)
+
+base_GP_1 <- base_GP_1 %>% 
+  mutate(CIE.10.codigo = stringr::str_sub(CIE.10,1,3),
+         CIE.10.letra = stringr::str_sub(CIE.10,1,1)) %>% 
+  filter(CIE.10.letra == "C" | is.na(CIE.10.letra) | CIE.10.codigo %in% c("D45","D46","D47") |
+           CIE.10 == "D090") %>% 
+  select(-CIE.10.codigo,-CIE.10.letra)
+
+n_filtro_codigos <- nrow(base_GP_1)
+
+#print(paste("Se eliminaron",n_inicial - n_filtro_codigos,"casos con otro codigo"))
+
+## 0.1 Sacar duplicados ----
+
+base_GP_1 <- base_GP_1 %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía,Morfología)))
+
+n_filtro_duplicados <- nrow(base_GP_1)
+
+#print(paste("Se eliminaron",n_filtro_codigos - n_filtro_duplicados,"casos duplicados"))
+
+## 0.2 Agregar variables ----
+
+base_GP_1 <- base_GP_1 %>% 
+  mutate(CIE.10_2_letras = stringr::str_sub(CIE.10,1,3),
+         
+         Piel = if_else(SITIO_DE_PRIMARIO %in% c("Piel no melanoma",
+                                                 "Melanoma"),
+                        "Piel",NA),
+         
+         Piel_cie = if_else(CIE.10_2_letras %in% c("C43","C44","D03","D04"),"Piel",NA),
+         
+         Año_2 = lubridate::year(lubridate::ymd(Fecha.Diagnós.)),
+         BASE = Base.Diagnós.) %>% 
+  
+  clasificar_cancer_sitio(CIE.10) %>% 
+  
+  mutate(Grupo_edad = cut_interval(Edad,
+                                   length = 5,
+                                   right = F),
+         Grupo_edad = as.character(Grupo_edad),
+         Grupo_edad = str_sub(Grupo_edad,
+                              start = 2, 
+                              end = str_length(Grupo_edad)-1),
+         x = str_split_fixed(Grupo_edad, ",",
+                             n = 2),
+         x2 = as.numeric(x[,2])-1,
+         Grupo_edad = str_c(x[,1],"-",x2),
+         Grupo_edad = if_else(Edad >= 85,
+                              true ="85 y más", 
+                              false = Grupo_edad),
+         Grupo_edad = factor(Grupo_edad,
+                             levels = c("0-4", "5-9", "10-14",
+                                        "15-19", "20-24","25-29", "30-34",
+                                        "35-39", "40-44", "45-49", "50-54",
+                                        "55-59", "60-64", "65-69", "70-74",
+                                        "75-79","80-84","85 y más")),
+         
+         # Sexo = as.factor(if_else(Sexo == 2, "Mujer", "Varón"))
+         Sexo = as.factor(Sexo)) %>% 
+  
+  select(-x,-x2)
+
+## 0.3 Base de pacientes con cancer y otro más ----
+
+# Codigos de pacientes con cancer de piel
+cod_piel <- filter(base_GP_1,Piel == "Piel")$Codigo
+# cie_10 de piel
+cie_10_piel <- unique(filter(base_GP_1,Piel == "Piel")$CIE.10)
+
+
+casos_piel_mas_otro <- base_GP_1 %>% 
+  filter(Codigo %in% c(cod_piel)) %>% 
+  #filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  group_by(Codigo) %>% 
+  mutate(n_casos = NROW(Codigo),
+         mas_un_cancer = n_distinct(paste(Fecha.Diagnós.,Topografía)),
+         Piel_piel = stringr::str_flatten(Piel,na.rm = T)) %>% 
+  ungroup()%>% 
+  filter(mas_un_cancer > 1)
+
+
+## 0.4 Base de pacientes con cancer de piel y otro distinto -----
+
+casos_piel_mas_otro_distinto <- casos_piel_mas_otro %>% 
+  filter(Piel_piel == "Piel" | (Piel_piel == "PielPiel" & mas_un_cancer == 3)) %>% 
+  group_by(Codigo) %>% 
+  mutate(Fecha_max = max(lubridate::ymd(Fecha.Diagnós.)),
+         Fecha_min = min(lubridate::ymd(Fecha.Diagnós.)),
+         Fecha_medio = if_else(lubridate::ymd(Fecha.Diagnós.) != Fecha_max & 
+                                 lubridate::ymd(Fecha.Diagnós.) != Fecha_min,
+                               lubridate::ymd(Fecha.Diagnós.),NA)) %>% 
+  
+  mutate(Fecha_medio = stringr::str_flatten(unique(Fecha_medio),na.rm = T),
+         Fecha_medio = lubridate::ymd(Fecha_medio),
+         Cancer_min = if_else(lubridate::ymd(Fecha.Diagnós.) == Fecha_min,CIE.10,NA),
+         Cancer_medio = if_else(lubridate::ymd(Fecha.Diagnós.) == Fecha_medio,CIE.10,NA),
+         Cancer_max = if_else(lubridate::ymd(Fecha.Diagnós.) == Fecha_max,CIE.10,NA),
+         
+         Cancer_min = stringr::str_flatten(unique(Cancer_min),na.rm = T),
+         Cancer_medio = stringr::str_flatten(unique(Cancer_medio),na.rm = T),
+         Cancer_max = stringr::str_flatten(unique(Cancer_max),na.rm = T)) %>% 
+  ungroup() %>% 
+  filter(!duplicated(Codigo)) %>% 
+  # Esto es para cuando la fecha max y fecha min son iguales que se pegan los dos codigos
+  mutate(Cancer_min = if_else(Cancer_min == Cancer_max & mas_un_cancer == 2, 
+                              stringr::str_sub(Cancer_min,1,4),Cancer_min),
+         Cancer_max = if_else(Cancer_min == stringr::str_sub(Cancer_max,1,4) & mas_un_cancer == 2, 
+                              stringr::str_sub(Cancer_max,5,8),Cancer_max),
+         Piel_cie_min = if_else(Cancer_min %in% cie_10_piel,"Piel","Otro"),
+         Piel_cie_max = if_else(Cancer_max %in% cie_10_piel,"Piel","Otro"),
+         Piel_cie_medio = if_else(Cancer_medio %in% cie_10_piel,"Piel",
+                                  if_else(Cancer_medio == "",NA,"Otro")))
+
+
+# Resumen eliminados ----
+
+reactable(
+  data.frame(Paso = c("Inicial","Filtro codigos","Filtro duplicados"),
+             Casos = c(n_inicial,n_filtro_codigos,n_filtro_duplicados),
+             Eliminados = c(NA,n_inicial - n_filtro_codigos,n_filtro_codigos - n_filtro_duplicados)
+  ) %>% 
+    mutate(Porcentaje = round(Eliminados*100/(Eliminados + Casos),2)),
+  columns = list(
+    Paso    = colDef(name = "Paso"),
+    Casos   = colDef(name = "Casos"),
+    Eliminados   = colDef(name = "Casos"),
+    Porcentaje = colDef(name = "% Eliminados",
+                           format = colFormat(suffix = "%", digits = 2))
+  ),
+) %>% 
+  add_title(
+    title = "\nCasos eliminados por filtros aplicados\n",
+    align = "left",
+    font_size = 20,
+    font_weight = "bold"
+  ) 
+
+reactable(
+  cuenta %>% 
+    mutate(Porcentaje = round(n*100/sum(n),1)),
+  columns = list(
+    CIE.10         = colDef(name = "Codigo CIE10"),
+    n         = colDef(name = "Casos eliminados"),
+    Porcentaje    = colDef(name = "% Eliminados",
+                           format = colFormat(suffix = "%", digits = 2))
+  ),
+  defaultPageSize = 10,      # filas por página
+  showPageSizeOptions = FALSE, # seleccionar distintas filas
+  paginationType = "simple",
+  searchable = F,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  fullWidth = TRUE
+  )%>% 
+  add_title(
+    title = "\nCodigos CIE10 eliminados\n",
+    align = "left",
+    font_size = 20,
+    font_weight = "bold"
+  ) 
+```
+
+```{r}
+
+#| label: codigos clasificados como piel
+
+# codigos_no_clasificacion_sitio <- base_GP_1 %>% 
+#   filter(is.na(CIE.10_SITIO)) %>% 
+#   count(CIE.10)
+# 
+# codigos_no_clasificacion_sitio
+
+
+reactable(
+  base_GP_1 %>% 
+    filter(SITIO_DE_PRIMARIO %in% c("Piel no melanoma",
+                                    "Melanoma")) %>% 
+    mutate(CIE.10.codigo = stringr::str_sub(CIE.10,1,3)) %>% 
+    count(CIE.10.codigo,CIE.10_SITIO) %>% 
+    mutate(Porcentaje = round(n*100/sum(n))),
+  
+  columns = list(
+    CIE.10.codigo = colDef(name = "Codigo CIE10"),
+    n             = colDef(name = "Casos con cancer de piel"),
+    Porcentaje    = colDef(name = "% Total casos con cancer de piel",
+                           format = colFormat(suffix = "%", digits = 2))
+  ),
+  defaultPageSize = 15,      # filas por página
+  showPageSizeOptions = FALSE, # seleccionar distintas filas
+  paginationType = "simple",
+  searchable = F,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  fullWidth = TRUE  ) %>% 
+  
+  add_title(
+    title = "Casos CIE-10 codificados como Cancer de Piel",
+    align = "left",
+    font_size = 20,
+    font_weight = "bold"
+  ) 
+#%>%
+  # add_subtitle(
+  #   subtitle = "Datos correspondientes al primer trimestre",
+  #   font_size = 14,
+  #   font_color = "#666666"
+  # )
+
+```
+
+### Analisis de la base de datos
+
+#### Pacientes y casos de cancer de piel
+
+```{r}
+#| label: Pacientes y casos de cancer de piel
+
+### 1.1 Número de casos y pacientes ----
+
+#### 1.1.1 Pac. con cancer de piel ----
+
+####### Revisar esto porque no da -----------
+
+reactable(
+  rbind(
+  base_GP_1 %>% 
+    #filter(Piel == "Piel") %>%
+    #filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% #(¿Que hacemos?)
+    summarise(Pacientes = n_distinct(Codigo),
+              Casos_diagnosticados = NROW(Piel)),
+  base_GP_1 %>% 
+    filter(Piel == "Piel") %>%
+    #filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% #(¿Que hacemos?)
+    summarise(Pacientes = n_distinct(Codigo),
+              Casos_diagnosticados = NROW(Piel))
+  ) %>% 
+  cbind(Cancer = c("Total","Cancer de piel")) %>% 
+  select(3,1,2),
+  
+  columns = list(
+    Cancer = colDef(name = "Cancer"),
+    Pacientes = colDef(name = "Pacientes diagnosticados"),
+    Casos_diagnosticados = colDef(name = "Casos diagnosticados")
+  ),
+  #defaultPageSize = 15,      # filas por página
+  #showPageSizeOptions = FALSE, # seleccionar distintas filas
+  paginationType = "simple",
+  searchable = F,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  fullWidth = TRUE  ) %>% 
+  
+  add_title(
+    title = "Casos y pacientes diagnosticados",
+    align = "left",
+    font_size = 20,
+    font_weight = "bold"
+  ) 
+
+
+#### 1.1.2 Pac. con cancer de piel y otro cancer ----
+
+reactable(
+  left_join(
+    base_GP_1 %>% 
+      filter(Codigo %in% c(cod_piel)) %>%
+      #filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% #(¿Que hacemos?)
+      group_by(Codigo) %>% 
+      mutate(mas_un_cancer = n_distinct(paste(Fecha.Diagnós.,Topografía))) %>% 
+      ungroup()%>% 
+      filter(!duplicated(Codigo)) %>% 
+      count(mas_un_cancer, name = "Pac. con cancer de piel"),
+    
+    base_GP_1 %>% 
+      filter(!Codigo %in% c(cod_piel)) %>%
+      #filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% #(¿Que hacemos?)
+      group_by(Codigo) %>% 
+      mutate(mas_un_cancer = n_distinct(paste(Fecha.Diagnós.,Topografía))) %>% 
+      ungroup()%>% 
+      filter(!duplicated(Codigo)) %>% 
+      count(mas_un_cancer, name = "Pac. sin cancer de piel"),
+    by = "mas_un_cancer"
+  ) %>% 
+    # mutate(`Pacientes sin cancer de piel` = case_when(
+    #   mas_un_cancer == 2 ~ `Casos sin cancer de piel`/2,
+    #   mas_un_cancer == 3 ~ `Casos sin cancer de piel`/3,
+    #   .default = `Casos sin cancer de piel`),
+    #   
+    #   `Pacientes con cancer de piel` = case_when(
+    #   mas_un_cancer == 2 ~ `Casos con cancer de piel`/2,
+    #   mas_un_cancer == 3 ~ `Casos con cancer de piel`/3,
+    #   .default = `Casos con cancer de piel`),
+    #   
+    #   mas_un_cancer = as.character(mas_un_cancer)) %>% 
+    
+    mutate(mas_un_cancer = as.character(mas_un_cancer),
+           Total = `Pac. con cancer de piel` + `Pac. sin cancer de piel`) %>% 
+    bind_rows(
+      summarise(
+      .,
+      mas_un_cancer = "Total",
+      across(where(is.numeric), \(x) sum(x, na.rm = TRUE))
+    )),
+  #defaultPageSize = 15,      # filas por página
+  #showPageSizeOptions = FALSE, # seleccionar distintas filas
+  paginationType = "simple",
+  searchable = F,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  fullWidth = TRUE  ) %>% 
+  
+  add_title(
+    title = "Pacientes diagnosticados segun n° de cánceres diagnosticados",
+    align = "left",
+    font_size = 20,
+    font_weight = "bold"
+  )
+
+  
+# 5304 + 878/2 + 48/3 = 5759 pacientes
+
+# Contar casos que tienen dos veces cancer de piel
+
+# casos_piel_mas_otro %>% 
+#   count(Piel_piel,mas_un_cancer)
+# 
+# #455 pacientes: 692/2 + 33/3 + 186/2 + 15/3
+# 
+# #5857 casos: 5304 + 692/2 + 33/3 + 186 + 15*2/3
+# #5759 pacientes: 5304 + 692/2 + 33/3 + 186/2 + 15/3
+# 
+# casos_piel_mas_otro_distinto %>% 
+#   count(Piel_cie_min,Piel_cie_medio,Piel_cie_max)
+```
+
+#### Descripcion por año
+
+```{r}
+### 2.1 Distribucion casos de piel por año -----
+
+base_GP_1 %>% 
+  filter(Piel == "Piel") %>%
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  count(Año) %>% 
+  ggplot(aes(x = Año, y = n))+
+  geom_bar(stat = "identity", fill = "steelblue")+
+  geom_text(aes(label = n),vjust = -.2)+
+  labs(x = "Año de diagnostico", y = "Casos diagnosticados")+
+  theme_minimal()
+
+base_GP_1 %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  mutate(Piel = if_else(is.na(Piel), "Otro","Piel")) %>%
+  count(Año, Piel) %>% 
+  group_by(Año) %>% 
+  mutate(n_prop = round(n*100/sum(n),1),
+         etiqueta = if_else(Piel == "Piel",
+                            paste(n," (",n_prop,"%)",sep = ""),
+                            NA)) %>% 
+  ungroup() %>% 
+  ggplot(aes(x = Año, y = n, fill = Piel))+
+  geom_bar(stat = "identity")+
+  geom_text(aes(label = etiqueta),vjust = -.5)+
+  scale_fill_manual(values = c("darkgrey","steelblue"))+
+  labs(x = "Año de diagnostico", y = "Casos diagnosticados")+
+  theme_minimal()+
+  theme(legend.title = element_blank())
+```
+
+#### Descripcion por sexo y grupo etario
+
+```{r}
+
+colores_sexo = c("Varón" = "#3B5BA5", "Mujer" = "#B07AA1")
+
+base_GP_1 %>%
+  filter(!duplicated(Codigo)) %>%
+  mutate(Cancer = if_else(Codigo %in% c(cod_piel),"Cancer de piel","Otro cancer")) %>% 
+  count(Sexo, Cancer, .drop = FALSE) %>%
+  
+  ggplot(aes(x = Sexo, y=n , fill = Sexo))+
+  geom_bar(stat = "identity")+
+  facet_wrap(~Cancer)+
+  scale_fill_manual(values = colores_sexo)+
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+base_GP_1 %>%
+  filter(!duplicated(Codigo)) %>%
+  mutate(Cancer = if_else(Codigo %in% c(cod_piel),"Cancer de piel","Otro cancer")) %>% 
+  count(Sexo, Grupo_edad, Cancer, .drop = FALSE) %>%
+  mutate(n_plot = if_else(Sexo == "Mujer", -n, n)) %>% 
+  
+  ggplot(aes(x = Grupo_edad, y = n_plot, fill = Sexo)) +
+  geom_col(width = 0.9) +
+  coord_flip() +
+  facet_wrap(~Cancer)+
+  scale_y_continuous(
+    #limits = c(-lim, lim),
+    labels = abs
+  ) +
+  labs(x = "Grupo de edad", y = "Casos", fill = "Sexo") +
+  scale_fill_manual(values = colores_sexo)+
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+reactable(
+base_GP_1 %>%
+  filter(!duplicated(Codigo)) %>%
+  mutate(Cancer = if_else(Codigo %in% c(cod_piel),"Cancer de piel","Otro cancer")) %>% 
+  group_by(Cancer,Sexo) %>% 
+  summarise(Pacientes = NROW(Sexo),
+            Media_edad = round(mean(Edad),2),
+            Mediana_edad = median(Edad),
+            RIC_25 = quantile(Edad,.25),
+            RIC_75 = quantile(Edad,.75))
+)
+```
+
+#### Frecuencia de cancer mas frecuente
+
+###### 10 cancer mas frecuentes con piel incluido
+
+```{r}
+#| label: cancer mas frecuente incluyendo cancer de piel por sexo
+
+freq10_varon <- base_GP_1 %>% 
+  #filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  filter(Sexo == "Varón") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = 1.1)+
+  facet_wrap(~Sexo) +
+  #scale_x_reordered() +
+  tidytext::scale_y_reordered(position = "right") +
+  scale_x_reverse(limits = c(0,3000),breaks = c(0,1000,2000,3000))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+freq10_mujer <- base_GP_1 %>% 
+  #filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  filter(Sexo == "Mujer") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = -.1)+
+  facet_wrap(~Sexo) +
+  scale_y_reordered() +
+  scale_x_continuous(limits = c(0,4000),breaks = c(0,1000,2000,3000))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+plot_grid(freq10_mujer,freq10_varon)
+
+
+```
+
+###### 10 cancer mas frecuentes con piel excluido
+
+```{r}
+#| label: cancer mas frecuente excluyendo cancer de piel por sexo
+
+freq10_varon <- base_GP_1 %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  filter(Sexo == "Varón") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = 1.1)+
+  facet_wrap(~Sexo) +
+  #scale_x_reordered() +
+  tidytext::scale_y_reordered(position = "right") +
+  scale_x_reverse(limits = c(0,3000),breaks = c(0,1000,2000,3000))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+freq10_mujer <- base_GP_1 %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  filter(Sexo == "Mujer") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = -.1)+
+  facet_wrap(~Sexo) +
+  scale_y_reordered() +
+  scale_x_continuous(limits = c(0,4000),breaks = c(0,1000,2000,3000))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+plot_grid(freq10_mujer,freq10_varon)
+```
+
+#### 10 canceres mas frecuente en pacientes con cancer de piel
+
+```{r}
+#| label: cancer mas frecuente en pacientes con ca. piel por sexo
+
+freq10_varon <- casos_piel_mas_otro %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  
+  filter(Sexo == "Varón") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = 1.1)+
+  facet_wrap(~Sexo) +
+  scale_y_reordered() +
+  tidytext::scale_y_reordered(position = "right") +
+  scale_x_reverse(limits = c(0,80),breaks = c(0,10,20,30,40,50,60,70,80))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+freq10_mujer <- casos_piel_mas_otro %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo,Fecha.Diagnós.,Topografía))) %>% 
+  
+  filter(Sexo == "Mujer") %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  arrange(-n) %>% 
+  head(10) %>% 
+  ggplot(aes(y = reorder_within(CIE.10_SITIO, n, Sexo), x = n)) +
+  geom_bar(aes(fill = CIE.10_SITIO), stat = "identity") +
+  geom_text(aes(label = n),hjust = -.2)+
+  facet_wrap(~Sexo) +
+  scale_y_reordered() +
+  scale_x_continuous(limits = c(0,80),breaks = c(0,10,20,30,40,50,60,70,80))+
+  scale_fill_manual(name = "", values = paleta_colores)+
+  theme(legend.position = "none",
+        axis.title = element_blank()) 
+
+plot_grid(freq10_mujer,freq10_varon)
+```
+
+
+```{r}
+### 2.5 Tabla comparanda 2dos mas frecuentes vs generales por sexo ----
+
+#### 2.5.1 Sexo Masculino ----
+
+library(gt)
+library(htmltools)
+
+tabla_M_piel <- casos_piel_mas_otro %>% 
+  filter(is.na(Piel)) %>% 
+  filter(Sexo == "Varón") %>% 
+  filter(!duplicated(paste(Codigo, Fecha.Diagnós., Topografía))) %>% 
+  #count(CIE.10_SITIO, Sexo) %>%  
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  group_by(Sexo) %>% 
+  mutate(n_prop = round(n * 100 / sum(n), 1)) %>% 
+  slice_max(n, n = 10, with_ties = FALSE) %>% 
+  ungroup() %>% 
+  filter(Sexo == "Varón") %>% 
+  select(CIE.10_SITIO, n, n_prop) %>% 
+  gt() %>% 
+  cols_label(
+    CIE.10_SITIO = "Sitio",
+    n = "Casos",
+    n_prop = "%"
+  ) %>% 
+  tab_header(title = "Casos en pob. con cancer de piel")
+
+tabla_M <- base_GP_1 %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo, Fecha.Diagnós., Topografía))) %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  group_by(Sexo) %>% 
+  mutate(n_prop = round(n * 100 / sum(n), 1)) %>% 
+  slice_max(n, n = 10, with_ties = FALSE) %>% 
+  ungroup() %>% 
+  filter(Sexo == "Varón") %>% 
+  select(CIE.10_SITIO, n, n_prop) %>% 
+  gt() %>% 
+  cols_label(
+    CIE.10_SITIO = "Sitio",
+    n = "Casos",
+    n_prop = "%"
+  ) %>% 
+  tab_header(title = "Casos en pob. general")
+
+# Mostrar juntas en HTML
+print(
+  htmltools::tagList(
+    tags$div(
+      style = "display: flex; gap: 30px;",
+      tags$div(tabla_M, style = "width: 50%;"),
+      tags$div(tabla_M_piel, style = "width: 50%;")
+    )
+  ),
+  browse = TRUE
+)
+
+
+#### 2.5.2 Sexo Femenino ----
+
+tabla_F_piel <- casos_piel_mas_otro %>% 
+  filter(is.na(Piel)) %>% 
+  filter(Sexo == "Mujer") %>% 
+  filter(!duplicated(paste(Codigo, Fecha.Diagnós., Topografía))) %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  group_by(Sexo) %>% 
+  mutate(n_prop = round(n * 100 / sum(n), 1)) %>% 
+  slice_max(n, n = 10, with_ties = FALSE) %>% 
+  ungroup() %>% 
+  select(CIE.10_SITIO, n, n_prop) %>% 
+  gt() %>% 
+  cols_label(
+    CIE.10_SITIO = "Sitio",
+    n = "Casos",
+    n_prop = "%"
+  ) %>% 
+  tab_header(title = "Casos en pob. con cancer de piel")
+
+tabla_F <- base_GP_1 %>% 
+  filter(is.na(Piel)) %>% 
+  filter(!duplicated(paste(Codigo, Fecha.Diagnós., Topografía))) %>% 
+  filter(!duplicated(paste(Codigo, Fecha.Diagnós., Topografía))) %>% 
+  #count(CIE.10_SITIO, Sexo) %>% 
+  
+  count(SITIO_DE_PRIMARIO, Sexo) %>% 
+  mutate(CIE.10_SITIO = SITIO_DE_PRIMARIO) %>% 
+  
+  group_by(Sexo) %>% 
+  mutate(n_prop = round(n * 100 / sum(n), 1)) %>% 
+  slice_max(n, n = 10, with_ties = FALSE) %>% 
+  ungroup() %>% 
+  filter(Sexo == "Mujer") %>% 
+  select(CIE.10_SITIO, n, n_prop) %>% 
+  gt() %>% 
+  cols_label(
+    CIE.10_SITIO = "Sitio",
+    n = "Casos",
+    n_prop = "%"
+  ) %>% 
+  tab_header(title = "Casos en pob. general")
+
+# Mostrar juntas en HTML
+print(
+  htmltools::tagList(
+    tags$div(
+      style = "display: flex; gap: 30px;",
+      tags$div(tabla_F, style = "width: 50%;"),
+      tags$div(tabla_F_piel, style = "width: 50%;")
+    )
+  ),
+  browse = TRUE
+)
+```
+
