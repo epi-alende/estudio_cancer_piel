@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.39">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Juan Irassar">
+
+<title>Cancer de piel</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-e26003cea8cd680ca0c55a263523d882.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-8a79a254b8e706d3c925cde0a310d4f0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/core-js-2.5.3/shim.min.js"></script>
+
+<script src="index_files/libs/react-18.2.0/react.min.js"></script>
+
+<script src="index_files/libs/react-18.2.0/react-dom.min.js"></script>
+
+<script src="index_files/libs/reactwidget-1.0.0/react-tools.js"></script>
+
+<script src="index_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<link href="index_files/libs/reactable-0.4.4/reactable.css" rel="stylesheet">
+
+<script src="index_files/libs/reactable-binding-0.4.4/reactable.js"></script>
+
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Cancer de piel</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Juan Irassar </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="pre-analisis-de-la-base-de-datos" class="level3">
+<h3 class="anchored" data-anchor-id="pre-analisis-de-la-base-de-datos">Pre-analisis de la base de datos</h3>
+<div class="cell">
+<div class="cell-output-display">
+<h1 style="color:#000;background:#FFFFFF;text-align:left;font-size:20px;font-style:normal;font-weight:bold;text-decoration:;letter-spacing:px;word-spacing:px;text-transform:;text-shadow:;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">
+Casos eliminados por filtros aplicados
+</h1>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-ddfa1965063b81133659" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ddfa1965063b81133659">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Paso":["Inicial","Filtro codigos","Filtro duplicados"],"Casos":[25593,24557,24541],"Eliminados":["NA",1036,16],"Porcentaje":["NA",4.05,0.07]},"columns":[{"id":"Paso","name":"Paso","type":"character"},{"id":"Casos","name":"Casos","type":"numeric"},{"id":"Eliminados","name":"Casos","type":"numeric"},{"id":"Porcentaje","name":"% Eliminados","type":"numeric","format":{"cell":{"suffix":"%","digits":2},"aggregated":{"suffix":"%","digits":2}}}],"dataKey":"754537ae81f152d4eb68b78342ec7dd7"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="cell-output-display">
+<h1 style="color:#000;background:#FFFFFF;text-align:left;font-size:20px;font-style:normal;font-weight:bold;text-decoration:;letter-spacing:px;word-spacing:px;text-transform:;text-shadow:;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">
+Codigos CIE10 eliminados
+</h1>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-05a02cf5484c58ddb9a4" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-05a02cf5484c58ddb9a4">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"CIE.10":["D000","D001","D002","D010","D012","D013","D015","D020","D022","D033","D034","D035","D036","D037","D039","D040","D041","D042","D043","D044","D045","D046","D047","D049","D050","D051","D057","D059","D060","D061","D069","D070","D071","D072","D073","D074","D075","D076","D091","D092","D093","D097","D099","D320","D332","D351","D371","D374","D377","D429","D430","D431","D432","D440","D485","D486","D489"],"n":[9,5,2,32,6,8,2,14,14,7,1,16,14,8,16,2,4,6,74,25,35,26,39,75,24,122,3,28,113,3,165,3,12,2,17,5,17,1,2,1,41,2,3,7,1,7,1,1,1,2,1,1,1,1,5,2,1],"Porcentaje":[0.9,0.5,0.2,3.1,0.6,0.8,0.2,1.4,1.4,0.7,0.1,1.5,1.4,0.8,1.5,0.2,0.4,0.6,7.1,2.4,3.4,2.5,3.8,7.2,2.3,11.8,0.3,2.7,10.9,0.3,15.9,0.3,1.2,0.2,1.6,0.5,1.6,0.1,0.2,0.1,4,0.2,0.3,0.7,0.1,0.7,0.1,0.1,0.1,0.2,0.1,0.1,0.1,0.1,0.5,0.2,0.1]},"columns":[{"id":"CIE.10","name":"Codigo CIE10","type":"character"},{"id":"n","name":"Casos eliminados","type":"numeric"},{"id":"Porcentaje","name":"% Eliminados","type":"numeric","format":{"cell":{"suffix":"%","digits":2},"aggregated":{"suffix":"%","digits":2}}}],"defaultPageSize":10,"showPageSizeOptions":false,"paginationType":"simple","highlight":true,"striped":true,"compact":true,"dataKey":"fbfbebe0e34065e446004986790906bd"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<h1 style="color:#000;background:#FFFFFF;text-align:left;font-size:20px;font-style:normal;font-weight:bold;text-decoration:;letter-spacing:px;word-spacing:px;text-transform:;text-shadow:;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Casos CIE-10 codificados como Cancer de Piel</h1>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-1efbd74e6bc93ffd1536" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1efbd74e6bc93ffd1536">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"CIE.10.codigo":["C05","C43","C44","C46","C49","C51","C69","C81","C82","C83","C84","C85","C86","C88","D47",null],"CIE.10_SITIO":["Boca","Melanoma cutáneo","Otros de piel","Sarcoma de Kaposi","Tejido conectivo y blando","Vulva","Ojo","Enfermedad de Hodgkin","Linfoma no Hodgkin","Linfoma no Hodgkin","Linfoma no Hodgkin","Linfoma no Hodgkin",null,"Enfermedades inmunoproliferativas","Trastornos mieloproliferativos",null],"n":[1,527,5766,24,20,2,11,2,3,7,25,9,1,3,2,1],"Porcentaje":[0,8,90,0,0,0,0,0,0,0,0,0,0,0,0,0]},"columns":[{"id":"CIE.10.codigo","name":"Codigo CIE10","type":"character"},{"id":"CIE.10_SITIO","name":"CIE.10_SITIO","type":"character"},{"id":"n","name":"Casos con cancer de piel","type":"numeric"},{"id":"Porcentaje","name":"% Total casos con cancer de piel","type":"numeric","format":{"cell":{"suffix":"%","digits":2},"aggregated":{"suffix":"%","digits":2}}}],"defaultPageSize":15,"showPageSizeOptions":false,"paginationType":"simple","highlight":true,"striped":true,"compact":true,"dataKey":"3332c32eaca17b64648a26c724fef6fb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="analisis-de-la-base-de-datos" class="level3">
+<h3 class="anchored" data-anchor-id="analisis-de-la-base-de-datos">Analisis de la base de datos</h3>
+<section id="pacientes-y-casos-de-cancer-de-piel" class="level4">
+<h4 class="anchored" data-anchor-id="pacientes-y-casos-de-cancer-de-piel">Pacientes y casos de cancer de piel</h4>
+<div class="cell">
+<div class="cell-output-display">
+<h1 style="color:#000;background:#FFFFFF;text-align:left;font-size:20px;font-style:normal;font-weight:bold;text-decoration:;letter-spacing:px;word-spacing:px;text-transform:;text-shadow:;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Casos y pacientes diagnosticados</h1>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-d718356ca0403382bbcd" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-d718356ca0403382bbcd">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Cancer":["Total","Cancer de piel"],"Pacientes":[23608,6276],"Casos_diagnosticados":[24541,6404]},"columns":[{"id":"Cancer","name":"Cancer","type":"character"},{"id":"Pacientes","name":"Pacientes diagnosticados","type":"numeric"},{"id":"Casos_diagnosticados","name":"Casos diagnosticados","type":"numeric"}],"paginationType":"simple","highlight":true,"striped":true,"compact":true,"dataKey":"3ff76f9790cf3fc4ee71a91757359eca"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="cell-output-display">
+<h1 style="color:#000;background:#FFFFFF;text-align:left;font-size:20px;font-style:normal;font-weight:bold;text-decoration:;letter-spacing:px;word-spacing:px;text-transform:;text-shadow:;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Pacientes diagnosticados segun n° de cánceres diagnosticados</h1>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-daee4fd642ea9cbf2c89" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-daee4fd642ea9cbf2c89">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"mas_un_cancer":["1","2","3","Total"],"Pac. con cancer de piel":[5784,471,21,6276],"Pac. sin cancer de piel":[16933,394,5,17332],"Total":[22717,865,26,23608]},"columns":[{"id":"mas_un_cancer","name":"mas_un_cancer","type":"character"},{"id":"Pac. con cancer de piel","name":"Pac. con cancer de piel","type":"numeric"},{"id":"Pac. sin cancer de piel","name":"Pac. sin cancer de piel","type":"numeric"},{"id":"Total","name":"Total","type":"numeric"}],"paginationType":"simple","highlight":true,"striped":true,"compact":true,"dataKey":"a356397eaef9527676285830a8a93b1b"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="descripcion-por-año" class="level4">
+<h4 class="anchored" data-anchor-id="descripcion-por-año">Descripcion por año</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="descripcion-por-sexo-y-grupo-etario" class="level4">
+<h4 class="anchored" data-anchor-id="descripcion-por-sexo-y-grupo-etario">Descripcion por sexo y grupo etario</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-5ad03187151cd15d6f05" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5ad03187151cd15d6f05">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Cancer":["Cancer de piel","Cancer de piel","Otro cancer","Otro cancer"],"Sexo":["Mujer","Varón","Mujer","Varón"],"Pacientes":[3342,2934,9678,7654],"Media_edad":[67,69.49,62.66,65.6],"Mediana_edad":[69,71,65,68],"RIC_25":[57,62,53,60],"RIC_75":[78,79,74,75]},"columns":[{"id":"Cancer","name":"Cancer","type":"character"},{"id":"Sexo","name":"Sexo","type":"factor"},{"id":"Pacientes","name":"Pacientes","type":"numeric"},{"id":"Media_edad","name":"Media_edad","type":"numeric"},{"id":"Mediana_edad","name":"Mediana_edad","type":"numeric"},{"id":"RIC_25","name":"RIC_25","type":"numeric"},{"id":"RIC_75","name":"RIC_75","type":"numeric"}],"dataKey":"aafcf88c00310f2f61477100554286c8"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="frecuencia-de-cancer-mas-frecuente" class="level4">
+<h4 class="anchored" data-anchor-id="frecuencia-de-cancer-mas-frecuente">Frecuencia de cancer mas frecuente</h4>
+<section id="cancer-mas-frecuentes-con-piel-incluido" class="level6">
+<h6 class="anchored" data-anchor-id="cancer-mas-frecuentes-con-piel-incluido">10 cancer mas frecuentes con piel incluido</h6>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cancer%20mas%20frecuente%20incluyendo%20cancer%20de%20piel%20por%20sexo-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="cancer-mas-frecuentes-con-piel-excluido" class="level6">
+<h6 class="anchored" data-anchor-id="cancer-mas-frecuentes-con-piel-excluido">10 cancer mas frecuentes con piel excluido</h6>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cancer%20mas%20frecuente%20excluyendo%20cancer%20de%20piel%20por%20sexo-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="canceres-mas-frecuente-en-pacientes-con-cancer-de-piel" class="level4">
+<h4 class="anchored" data-anchor-id="canceres-mas-frecuente-en-pacientes-con-cancer-de-piel">10 canceres mas frecuente en pacientes con cancer de piel</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cancer%20mas%20frecuente%20en%20pacientes%20con%20ca.%20piel%20por%20sexo-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="tabla-comparanda-2dos-mas-frecuentes-vs-generales-por-sexo" class="level4">
+<h4 class="anchored" data-anchor-id="tabla-comparanda-2dos-mas-frecuentes-vs-generales-por-sexo">Tabla comparanda 2dos mas frecuentes vs generales por sexo</h4>
+<section id="sexo-masculino" class="level5">
+<h5 class="anchored" data-anchor-id="sexo-masculino">Sexo Masculino</h5>
+<div class="cell">
+<div class="cell-output-display">
+<div style="display: flex; gap: 30px;">
+<div style="width: 50%;">
+<div id="ezxzhtztxr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ezxzhtztxr table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ezxzhtztxr thead, #ezxzhtztxr tbody, #ezxzhtztxr tfoot, #ezxzhtztxr tr, #ezxzhtztxr td, #ezxzhtztxr th {
+  border-style: none;
+}
+
+#ezxzhtztxr p {
+  margin: 0;
+  padding: 0;
+}
+
+#ezxzhtztxr .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ezxzhtztxr .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ezxzhtztxr .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ezxzhtztxr .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ezxzhtztxr .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ezxzhtztxr .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ezxzhtztxr .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ezxzhtztxr .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ezxzhtztxr .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ezxzhtztxr .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ezxzhtztxr .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ezxzhtztxr .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ezxzhtztxr .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ezxzhtztxr .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ezxzhtztxr .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ezxzhtztxr .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ezxzhtztxr .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ezxzhtztxr .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ezxzhtztxr .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ezxzhtztxr .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ezxzhtztxr .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ezxzhtztxr .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ezxzhtztxr .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ezxzhtztxr .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ezxzhtztxr .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ezxzhtztxr .gt_left {
+  text-align: left;
+}
+
+#ezxzhtztxr .gt_center {
+  text-align: center;
+}
+
+#ezxzhtztxr .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ezxzhtztxr .gt_font_normal {
+  font-weight: normal;
+}
+
+#ezxzhtztxr .gt_font_bold {
+  font-weight: bold;
+}
+
+#ezxzhtztxr .gt_font_italic {
+  font-style: italic;
+}
+
+#ezxzhtztxr .gt_super {
+  font-size: 65%;
+}
+
+#ezxzhtztxr .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ezxzhtztxr .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ezxzhtztxr .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ezxzhtztxr .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ezxzhtztxr .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ezxzhtztxr .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ezxzhtztxr .gt_indent_5 {
+  text-indent: 25px;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<th colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Casos en pob. general</th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Sitio" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Sitio</th>
+<th id="Casos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Casos</th>
+<th id="%" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">%</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Próstata</td>
+<td class="gt_row gt_right" headers="n">1720</td>
+<td class="gt_row gt_right" headers="n_prop">21.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Colorrectal</td>
+<td class="gt_row gt_right" headers="n">1216</td>
+<td class="gt_row gt_right" headers="n_prop">15.1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Bronquios y Pulmón</td>
+<td class="gt_row gt_right" headers="n">732</td>
+<td class="gt_row gt_right" headers="n_prop">9.1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Vejiga</td>
+<td class="gt_row gt_right" headers="n">680</td>
+<td class="gt_row gt_right" headers="n_prop">8.4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sist. hematop. y reticu.</td>
+<td class="gt_row gt_right" headers="n">525</td>
+<td class="gt_row gt_right" headers="n_prop">6.5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Riñón</td>
+<td class="gt_row gt_right" headers="n">503</td>
+<td class="gt_row gt_right" headers="n_prop">6.2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sitio primario desconocido</td>
+<td class="gt_row gt_right" headers="n">456</td>
+<td class="gt_row gt_right" headers="n_prop">5.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Ganglios linfáticos</td>
+<td class="gt_row gt_right" headers="n">238</td>
+<td class="gt_row gt_right" headers="n_prop">3.0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Estómago</td>
+<td class="gt_row gt_right" headers="n">214</td>
+<td class="gt_row gt_right" headers="n_prop">2.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Encéfalo, ojo y otras SNC</td>
+<td class="gt_row gt_right" headers="n">184</td>
+<td class="gt_row gt_right" headers="n_prop">2.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div style="width: 50%;">
+<div id="hhvsudgntg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hhvsudgntg table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hhvsudgntg thead, #hhvsudgntg tbody, #hhvsudgntg tfoot, #hhvsudgntg tr, #hhvsudgntg td, #hhvsudgntg th {
+  border-style: none;
+}
+
+#hhvsudgntg p {
+  margin: 0;
+  padding: 0;
+}
+
+#hhvsudgntg .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#hhvsudgntg .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#hhvsudgntg .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#hhvsudgntg .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#hhvsudgntg .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#hhvsudgntg .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#hhvsudgntg .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#hhvsudgntg .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#hhvsudgntg .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#hhvsudgntg .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#hhvsudgntg .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#hhvsudgntg .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#hhvsudgntg .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#hhvsudgntg .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#hhvsudgntg .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hhvsudgntg .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#hhvsudgntg .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#hhvsudgntg .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#hhvsudgntg .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hhvsudgntg .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#hhvsudgntg .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hhvsudgntg .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#hhvsudgntg .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hhvsudgntg .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hhvsudgntg .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hhvsudgntg .gt_left {
+  text-align: left;
+}
+
+#hhvsudgntg .gt_center {
+  text-align: center;
+}
+
+#hhvsudgntg .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#hhvsudgntg .gt_font_normal {
+  font-weight: normal;
+}
+
+#hhvsudgntg .gt_font_bold {
+  font-weight: bold;
+}
+
+#hhvsudgntg .gt_font_italic {
+  font-style: italic;
+}
+
+#hhvsudgntg .gt_super {
+  font-size: 65%;
+}
+
+#hhvsudgntg .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#hhvsudgntg .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#hhvsudgntg .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#hhvsudgntg .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#hhvsudgntg .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#hhvsudgntg .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#hhvsudgntg .gt_indent_5 {
+  text-indent: 25px;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<th colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Casos en pob. con cancer de piel</th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Sitio" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Sitio</th>
+<th id="Casos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Casos</th>
+<th id="%" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">%</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Próstata</td>
+<td class="gt_row gt_right" headers="n">53</td>
+<td class="gt_row gt_right" headers="n_prop">25.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Colorrectal</td>
+<td class="gt_row gt_right" headers="n">27</td>
+<td class="gt_row gt_right" headers="n_prop">12.9</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Vejiga</td>
+<td class="gt_row gt_right" headers="n">23</td>
+<td class="gt_row gt_right" headers="n_prop">11.0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sist. hematop. y reticu.</td>
+<td class="gt_row gt_right" headers="n">18</td>
+<td class="gt_row gt_right" headers="n_prop">8.6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Bronquios y Pulmón</td>
+<td class="gt_row gt_right" headers="n">16</td>
+<td class="gt_row gt_right" headers="n_prop">7.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Riñón</td>
+<td class="gt_row gt_right" headers="n">10</td>
+<td class="gt_row gt_right" headers="n_prop">4.8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Ganglios linfáticos</td>
+<td class="gt_row gt_right" headers="n">9</td>
+<td class="gt_row gt_right" headers="n_prop">4.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Mama</td>
+<td class="gt_row gt_right" headers="n">5</td>
+<td class="gt_row gt_right" headers="n_prop">2.4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sitio primario desconocido</td>
+<td class="gt_row gt_right" headers="n">5</td>
+<td class="gt_row gt_right" headers="n_prop">2.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">NA</td>
+<td class="gt_row gt_right" headers="n">5</td>
+<td class="gt_row gt_right" headers="n_prop">2.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sexo-femenino" class="level5">
+<h5 class="anchored" data-anchor-id="sexo-femenino">Sexo Femenino</h5>
+<div class="cell">
+<div class="cell-output-display">
+<div style="display: flex; gap: 30px;">
+<div style="width: 50%;">
+<div id="lqyhhmgieq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lqyhhmgieq table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lqyhhmgieq thead, #lqyhhmgieq tbody, #lqyhhmgieq tfoot, #lqyhhmgieq tr, #lqyhhmgieq td, #lqyhhmgieq th {
+  border-style: none;
+}
+
+#lqyhhmgieq p {
+  margin: 0;
+  padding: 0;
+}
+
+#lqyhhmgieq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lqyhhmgieq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lqyhhmgieq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lqyhhmgieq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lqyhhmgieq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lqyhhmgieq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lqyhhmgieq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lqyhhmgieq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lqyhhmgieq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lqyhhmgieq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lqyhhmgieq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lqyhhmgieq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lqyhhmgieq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lqyhhmgieq .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lqyhhmgieq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lqyhhmgieq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lqyhhmgieq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lqyhhmgieq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lqyhhmgieq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lqyhhmgieq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lqyhhmgieq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lqyhhmgieq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lqyhhmgieq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lqyhhmgieq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lqyhhmgieq .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lqyhhmgieq .gt_left {
+  text-align: left;
+}
+
+#lqyhhmgieq .gt_center {
+  text-align: center;
+}
+
+#lqyhhmgieq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lqyhhmgieq .gt_font_normal {
+  font-weight: normal;
+}
+
+#lqyhhmgieq .gt_font_bold {
+  font-weight: bold;
+}
+
+#lqyhhmgieq .gt_font_italic {
+  font-style: italic;
+}
+
+#lqyhhmgieq .gt_super {
+  font-size: 65%;
+}
+
+#lqyhhmgieq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lqyhhmgieq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lqyhhmgieq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lqyhhmgieq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lqyhhmgieq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lqyhhmgieq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lqyhhmgieq .gt_indent_5 {
+  text-indent: 25px;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<th colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Casos en pob. general</th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Sitio" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Sitio</th>
+<th id="Casos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Casos</th>
+<th id="%" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">%</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Mama</td>
+<td class="gt_row gt_right" headers="n">3558</td>
+<td class="gt_row gt_right" headers="n_prop">35.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Colorrectal</td>
+<td class="gt_row gt_right" headers="n">1093</td>
+<td class="gt_row gt_right" headers="n_prop">10.8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Bronquios y Pulmón</td>
+<td class="gt_row gt_right" headers="n">631</td>
+<td class="gt_row gt_right" headers="n_prop">6.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sist. hematop. y reticu.</td>
+<td class="gt_row gt_right" headers="n">581</td>
+<td class="gt_row gt_right" headers="n_prop">5.8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Cuello uterino</td>
+<td class="gt_row gt_right" headers="n">498</td>
+<td class="gt_row gt_right" headers="n_prop">4.9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sitio primario desconocido</td>
+<td class="gt_row gt_right" headers="n">478</td>
+<td class="gt_row gt_right" headers="n_prop">4.7</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Tiroides</td>
+<td class="gt_row gt_right" headers="n">449</td>
+<td class="gt_row gt_right" headers="n_prop">4.5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Utero</td>
+<td class="gt_row gt_right" headers="n">414</td>
+<td class="gt_row gt_right" headers="n_prop">4.1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Riñón</td>
+<td class="gt_row gt_right" headers="n">291</td>
+<td class="gt_row gt_right" headers="n_prop">2.9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Ovario</td>
+<td class="gt_row gt_right" headers="n">257</td>
+<td class="gt_row gt_right" headers="n_prop">2.6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div style="width: 50%;">
+<div id="cmwhevnmqw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cmwhevnmqw table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#cmwhevnmqw thead, #cmwhevnmqw tbody, #cmwhevnmqw tfoot, #cmwhevnmqw tr, #cmwhevnmqw td, #cmwhevnmqw th {
+  border-style: none;
+}
+
+#cmwhevnmqw p {
+  margin: 0;
+  padding: 0;
+}
+
+#cmwhevnmqw .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#cmwhevnmqw .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#cmwhevnmqw .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#cmwhevnmqw .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#cmwhevnmqw .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#cmwhevnmqw .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#cmwhevnmqw .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#cmwhevnmqw .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#cmwhevnmqw .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#cmwhevnmqw .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#cmwhevnmqw .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#cmwhevnmqw .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#cmwhevnmqw .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#cmwhevnmqw .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#cmwhevnmqw .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmwhevnmqw .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#cmwhevnmqw .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#cmwhevnmqw .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#cmwhevnmqw .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmwhevnmqw .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#cmwhevnmqw .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmwhevnmqw .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#cmwhevnmqw .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmwhevnmqw .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cmwhevnmqw .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmwhevnmqw .gt_left {
+  text-align: left;
+}
+
+#cmwhevnmqw .gt_center {
+  text-align: center;
+}
+
+#cmwhevnmqw .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#cmwhevnmqw .gt_font_normal {
+  font-weight: normal;
+}
+
+#cmwhevnmqw .gt_font_bold {
+  font-weight: bold;
+}
+
+#cmwhevnmqw .gt_font_italic {
+  font-style: italic;
+}
+
+#cmwhevnmqw .gt_super {
+  font-size: 65%;
+}
+
+#cmwhevnmqw .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#cmwhevnmqw .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#cmwhevnmqw .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#cmwhevnmqw .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#cmwhevnmqw .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#cmwhevnmqw .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#cmwhevnmqw .gt_indent_5 {
+  text-indent: 25px;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<th colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Casos en pob. con cancer de piel</th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Sitio" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Sitio</th>
+<th id="Casos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Casos</th>
+<th id="%" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">%</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Mama</td>
+<td class="gt_row gt_right" headers="n">72</td>
+<td class="gt_row gt_right" headers="n_prop">38.9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Colorrectal</td>
+<td class="gt_row gt_right" headers="n">25</td>
+<td class="gt_row gt_right" headers="n_prop">13.5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Bronquios y Pulmón</td>
+<td class="gt_row gt_right" headers="n">16</td>
+<td class="gt_row gt_right" headers="n_prop">8.6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sist. hematop. y reticu.</td>
+<td class="gt_row gt_right" headers="n">10</td>
+<td class="gt_row gt_right" headers="n_prop">5.4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Vejiga</td>
+<td class="gt_row gt_right" headers="n">10</td>
+<td class="gt_row gt_right" headers="n_prop">5.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Riñón</td>
+<td class="gt_row gt_right" headers="n">8</td>
+<td class="gt_row gt_right" headers="n_prop">4.3</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Sitio primario desconocido</td>
+<td class="gt_row gt_right" headers="n">7</td>
+<td class="gt_row gt_right" headers="n_prop">3.8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Cuello uterino</td>
+<td class="gt_row gt_right" headers="n">5</td>
+<td class="gt_row gt_right" headers="n_prop">2.7</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Ganglios linfáticos</td>
+<td class="gt_row gt_right" headers="n">4</td>
+<td class="gt_row gt_right" headers="n_prop">2.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="CIE.10_SITIO">Tiroides</td>
+<td class="gt_row gt_right" headers="n">4</td>
+<td class="gt_row gt_right" headers="n_prop">2.2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

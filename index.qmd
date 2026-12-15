@@ -1,11 +1,6 @@
 ---
 title: "Cancer de piel"
 author: "Juan Irassar"
-format: html
-execute:
-  echo: false
-  message: false
-  warning: false
 ---
 
 ### Pre-analisis de la base de datos
@@ -26,9 +21,9 @@ library(reactablefmtr)
 
 ### Leer base ----
 
-#base_GP_1_vieja <- read.csv2("C:/Users/user/Desktop/Juan/1. Proyectos investigacion/Trabajo Cancer de Piel/Base completa 2018 2022.csv")
+# base_GP_1_vieja <- read.csv2("C:/Users/user/Desktop/Juan/1. Proyectos investigacion/Trabajo Cancer de Piel/Base completa 2018 2022.csv")
 
-base_GP_1 <- readxl::read_xlsx("Base_18_23.xlsx")
+base_GP_1 <- readxl::read_xlsx("C:/Users/user/Desktop/Juan/1. Proyectos investigacion/Trabajo Cancer de Piel/Base_de_datos/Base_18_23.xlsx")
 
 ### Funcion para clasificar codigos cie10 en sitios ----
 
@@ -175,7 +170,6 @@ base_GP_1 <- base_GP_1 %>%
   ))
 
 
-d <- base_GP_1 %>% count(SITIO_DE_PRIMARIO)
 
 ```
 
@@ -780,11 +774,12 @@ freq10_mujer <- casos_piel_mas_otro %>%
 plot_grid(freq10_mujer,freq10_varon)
 ```
 
+#### Tabla comparanda 2dos mas frecuentes vs generales por sexo
+
+##### Sexo Masculino
 
 ```{r}
-### 2.5 Tabla comparanda 2dos mas frecuentes vs generales por sexo ----
-
-#### 2.5.1 Sexo Masculino ----
+#|label:  Tabla comparanda 2dos mas frecuentes vs generales sexo M
 
 library(gt)
 library(htmltools)
@@ -835,19 +830,30 @@ tabla_M <- base_GP_1 %>%
   tab_header(title = "Casos en pob. general")
 
 # Mostrar juntas en HTML
-print(
-  htmltools::tagList(
-    tags$div(
-      style = "display: flex; gap: 30px;",
-      tags$div(tabla_M, style = "width: 50%;"),
-      tags$div(tabla_M_piel, style = "width: 50%;")
-    )
-  ),
-  browse = TRUE
+# print(
+#   htmltools::tagList(
+#     tags$div(
+#       style = "display: flex; gap: 30px;",
+#       tags$div(tabla_M, style = "width: 50%;"),
+#       tags$div(tabla_M_piel, style = "width: 50%;")
+#     )
+#   ),
+#   browse = TRUE
+# )
+
+tags$div(
+  style = "display: flex; gap: 30px;",
+  tags$div(tabla_M,      style = "width: 50%;"),
+  tags$div(tabla_M_piel, style = "width: 50%;")
 )
 
+```
 
-#### 2.5.2 Sexo Femenino ----
+##### Sexo Femenino
+
+```{r}
+
+#|label:  Tabla comparanda 2dos mas frecuentes vs generales sexo F
 
 tabla_F_piel <- casos_piel_mas_otro %>% 
   filter(is.na(Piel)) %>% 
@@ -894,16 +900,10 @@ tabla_F <- base_GP_1 %>%
   ) %>% 
   tab_header(title = "Casos en pob. general")
 
-# Mostrar juntas en HTML
-print(
-  htmltools::tagList(
-    tags$div(
-      style = "display: flex; gap: 30px;",
-      tags$div(tabla_F, style = "width: 50%;"),
-      tags$div(tabla_F_piel, style = "width: 50%;")
-    )
-  ),
-  browse = TRUE
+tags$div(
+  style = "display: flex; gap: 30px;",
+  tags$div(tabla_F,      style = "width: 50%;"),
+  tags$div(tabla_F_piel, style = "width: 50%;")
 )
 ```
 
